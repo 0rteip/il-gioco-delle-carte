@@ -55,6 +55,9 @@ button.go:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .letter .st{margin-bottom:1.1em;line-height:1.45;font-size:clamp(16px,4.3vw,20px)}
 .letter .st span{display:block;padding-left:1.2em;text-indent:-1.2em}
 @media(max-width:500px){.letter{padding:22px 18px}}
+.end{display:grid;gap:6px;justify-items:center}
+.keep{display:inline-flex;align-items:center;min-height:50px;padding:0 30px;border-radius:999px;background:var(--card);color:var(--wine);font:700 17px Figtree,sans-serif;text-decoration:none}
+.keep:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .again{background:none;border:0;color:var(--soft);font:15px Figtree,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px}
 @media (prefers-reduced-motion:reduce){.c,.c .in{transition:none}.r{animation:none}}
 </style>
@@ -85,7 +88,10 @@ button.go:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     <p class="st"><span>Ti auguro un anno che ti somigli davvero,</span><span>leggero quando serve, e quando serve sincero.</span><span>E se ti perdi un po', come capita a tutti,</span><span>io ci sono: nei giorni belli e in quelli brutti.</span></p>
     <p class="sig">Buon Natale.</p>
   </article>
-  <button class="again hide" id="again">Rimescola il mazzo</button>
+  <div class="end hide" id="end">
+    <a class="keep" href="biglietto.pdf" download="Le carte di Chiara.pdf">Conserva il biglietto</a>
+    <button class="again" id="again">Rimescola il mazzo</button>
+  </div>
 </main>
 <script>
 {
@@ -121,7 +127,7 @@ button.go:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
     const st = state.stage | 0;
     $("go").classList.toggle("hide", n < 3 || st > 0);
     $("letter").classList.toggle("hide", st !== 2);
-    $("again").classList.toggle("hide", st !== 2);
+    $("end").classList.toggle("hide", st !== 2);
   }
   deck.addEventListener("click", e => {
     const c = e.target.closest(".c");
